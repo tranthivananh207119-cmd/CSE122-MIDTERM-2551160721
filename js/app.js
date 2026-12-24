@@ -1,7 +1,7 @@
 let gioHang=[];
 
 let cacMon = document.querySelectorAll(".mon");
-//hiểu
+//cách gần giống c++,e tự tìm hiểu
 cacMon.forEach(function(mon) {
     mon.querySelector(".btn-them").onclick = function() {
            let id = mon.dataset.id;
@@ -98,4 +98,4 @@ else if (gioHang.length == 0) {
 else {
     msg.textContent = "Đặt hàng thành công! Cảm ơn " + ten;
 }
-//tự học và hiểu rõ cơ chế hd,tự code
+//tự học và hiểu rõ cơ chế hd
