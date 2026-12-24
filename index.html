@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bean &amp; Brew</title>
+    <title>Bean & Brew</title>
     <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -12,7 +12,7 @@
          <!-- TODO: Logo, navigation và số lượng trong giỏ -->
         <a href="#home" class="logo-nhom">
             <img src="assets/images/logo.png" alt="Logo Bean & Brew">
-            <span>Bean &amp; Brew</span>
+          
         </a>
 
         <nav class="menu-chinh">
@@ -29,7 +29,6 @@
     <main>
         <section id="hero" class="banner">
             <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
-             <img src="assets/images/banner.jpg" alt="Banner Bean & Brew">
             <div class="banner-chu">
                 <h1>Trải nghiệm hương vị cà phê đích thực</h1>
                 <p>Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng.</p>
@@ -64,46 +63,59 @@
                 </article>
             </div>
         </section>
+
+       
       
-        <section id="cart" class="hop-gio">
-            <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
-             <h2>Giỏ hàng của bạn</h2>
-                <div class="table-responsive">
-                    <table class="table align-middle">
-                        <thead>
-                            <tr>
-                                <th>Món</th>
-                                <th>Đơn giá</th>
-                                <th>Số lượng</th>
-                                <th>Thành tiền</th>
-                                <th>Xóa</th>
-                            </tr>
-                        </thead>
-                        <tbody id="cart-items"></tbody>
-                    </table>
-                </div>
-                <div class="chan-gio">
-                    <button type="button" id="clear-cart">Xóa giỏ hàng</button>
-                    <p>Tổng tiền: <strong id="cart-total">0 đ</strong></p>
-                </div>
-        </section>
-        <section id="checkout" class="hop-form">
-            <!-- TODO: Form thông tin khách hàng -->
-             <h2>Thông tin đặt hàng</h2>
-                <form id="order-form" novalidate>
-                    <label for="fullname">Họ và tên *</label>
-                    <input type="text" id="fullname" name="fullname" placeholder="Nhập họ và tên" required>
+<div class="khung-dat-hang">
 
-                    <label for="email">Email *</label>
-                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
+    <section id="cart" class="hop-gio">
+        <h2>Giỏ hàng của bạn</h2>
 
-                    <label for="phone">Số điện thoại *</label>
-                    <input type="tel" id="phone" name="phone" placeholder="Nhập 10 chữ số" required>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Món</th>
+                        <th>Đơn giá</th>
+                        <th>Số lượng</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items"></tbody>
+            </table>
+        </div>
 
-                    <button type="submit" class="btn-dat">Đặt hàng</button>
-                    <p id="order-msg"></p>
-                </form>
-        </section>
+        <div class="chan-gio">
+            <button type="button" id="clear-cart">Xóa giỏ hàng</button>
+            <p>Tổng tiền: <strong id="cart-total">0 đ</strong></p>
+        </div>
+    </section>
+
+    <section id="checkout" class="hop-form">
+        <h2>Thông tin đặt hàng</h2>
+
+        <form id="order-form" novalidate>
+            <label for="fullname">Họ và tên *</label>
+            <input type="text" id="fullname" name="fullname"
+                   placeholder="Nhập họ và tên" required>
+
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email"
+                   placeholder="name@example.com" required>
+
+            <label for="phone">Số điện thoại *</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Nhập 10 chữ số" required>
+
+            <button type="submit" class="btn-dat">Đặt hàng</button>
+            <p id="order-msg"></p>
+        </form>
+    </section>
+
+</div>
+
+
+
     </main>
     <footer id="contact" class="chan-trang">
         <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
@@ -121,10 +133,10 @@
             <div>
                 <h3>Thông tin liên hệ</h3>
                 <p>Hà Nội, Việt Nam</p>
-                <p>CSE122 - Đại học Thủy Lợi</p>
+                
             </div>
         </div>
-        <p class="ban-quyen">CSE122 - Đại học Thủy Lợi</p>
+        <p class="ban-quyen">2026 Bean & Brew-CSE122 - Đại học Thủy Lợi</p>
     </footer>
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>

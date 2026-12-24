@@ -11,7 +11,7 @@ body{
 }
 
 .dau-trang {
-    position:relative;
+    
      background-color: white;
     top:0;
     display: flex;
@@ -20,9 +20,10 @@ body{
     margin: 20px;
     
 }
-.logo-nhom {
-    position:relative;
-    left: 10%;
+.logo-nhom img {
+    height: 40px;
+    width: auto;
+    display: block;
 }
 .banner {
     position: relative;
@@ -32,17 +33,11 @@ body{
     background-repeat: no-repeat;
     min-height: 400px;
     width:100%;
-        align-items: center;
+    align-items: center;
     justify-content: center;
 
 }
 
-
-.logo-nhom img {
-    height: 40px;
-    width: auto;
-    display: block;
-}
 
 .menu-chinh {
     display: flex;
@@ -57,14 +52,12 @@ body{
 .menu-chinh a:hover {
     color: #97400b;
 }
-.khung-dat-hang {
-    display:flex;
-}
 .nut-gio {
     color: #48240f;
     text-decoration: none;
     font-weight: bold;
     border: 1px solid #b3a8a1;
+    
     padding: 6px 12px;
     border-radius: 6px;
 }
@@ -92,7 +85,7 @@ body{
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 0 36px;
+    padding: 24px 36px;
 }
 .banner-chu h1 {
     font-size: 34px;
@@ -102,16 +95,16 @@ body{
 
 .banner-chu p {
     max-width: 480px;
-    margin-bottom: 16px;
+     margin-bottom: 16px;
 }
-.nut-chinh,
-.btn-them,
-.btn-dat {
+
+
+.nut-chinh,.btn-them,.btn-dat {
     background-color: #97400b;
     color: #ffffff;
     text-decoration: none;
     border: none;
-    border-radius: 6px;
+     border-radius: 6px;
     padding: 10px 16px;
     font-weight: bold;
     cursor: pointer;
@@ -121,14 +114,11 @@ body{
     display: inline-block;
     width: fit-content;
 }
-.btn-them,
-.btn-dat {
+.btn-them,.btn-dat {
     width: 100%;
 }
 
-.nut-chinh:hover,
-.btn-them:hover,
-.btn-dat:hover {
+.nut-chinh:hover,.btn-them:hover,.btn-dat:hover {
     background-color: #48240f;
     color: #ffffff;
 }
@@ -185,31 +175,28 @@ body{
     margin-top: auto;
     font-size: 19px;
     font-weight: bold;
-    color: #97400b !important;
-    margin-bottom: 12px !important;
+    color: #97400b ;
+    margin-bottom: 12px ;
 }
 .khung-dat-hang {
     max-width: 1120px;
     margin: 36px auto;
     padding: 24px;
     background-color: #f8f1ea;
-    border-radius: 10px;
-
+     border-radius: 10px;
     display: grid;
     grid-template-columns: 1.3fr 1fr;
     gap: 20px;
 }
 
-.hop-gio,
-.hop-form {
+.hop-gio,.hop-form {
     background-color: white;
     border: 1px solid #e0d6ce;
     border-radius: 10px;
     padding: 20px;
 }
 
-.hop-gio h2,
-.hop-form h2 {
+.hop-gio h2,.hop-form h2 {
     font-size: 22px;
     color: #48240f;
     margin-bottom: 14px;
@@ -296,27 +283,36 @@ body{
     font-size: 14px;
 }
 
-@media (max-width: 768px) {
+
+@media (max-width: 992px) {
+    .ds-mon {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+     .khung-dat-hang {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
     .dau-trang {
         flex-wrap: wrap;
-        gap: 10px;
         justify-content: center;
     }
 
     .banner {
-        height: 290px;
+        min-height: 280px;
     }
 
     .banner-chu {
-        padding: 0 20px;
+        padding: 16px 20px;
     }
 
     .banner-chu h1 {
-        font-size: 26px;
+        font-size: 24px;
     }
 
     .ds-mon,
-    .khung-dat-hang,
     .cot-footer {
         grid-template-columns: 1fr;
     }
