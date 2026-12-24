@@ -1,1 +1,323 @@
 /* Bài thi CSE122: viết CSS tại đây. */
+*{
+    box-sizing: border-box;
+}
+body{
+  font-family:  Arial, sans-serif; 
+  background-color: #ffffff;
+   color: #333333;
+   line-height: 1.5;
+
+}
+
+.dau-trang {
+    position:relative;
+     background-color: white;
+    top:0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px;
+    
+}
+.logo-nhom {
+    position:relative;
+    left: 10%;
+}
+.banner {
+    position: relative;
+     background-image: url("../assets/images/banner.jpg");
+      background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 400px;
+    width:100%;
+        align-items: center;
+    justify-content: center;
+
+}
+
+
+.logo-nhom img {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+.menu-chinh {
+    display: flex;
+    gap: 20px;
+}
+.menu-chinh a {
+    color: #333333;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu-chinh a:hover {
+    color: #97400b;
+}
+.khung-dat-hang {
+    display:flex;
+}
+.nut-gio {
+    color: #48240f;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #b3a8a1;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.nut-gio:hover {
+    background-color: #97400b;
+    color: #ffffff;
+}
+
+#cart-count {
+    background-color: #97400b;
+    color: #ffffff;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+.banner-chu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 36px;
+}
+.banner-chu h1 {
+    font-size: 34px;
+    max-width: 520px;
+    margin-bottom: 10px;
+}
+
+.banner-chu p {
+    max-width: 480px;
+    margin-bottom: 16px;
+}
+.nut-chinh,
+.btn-them,
+.btn-dat {
+    background-color: #97400b;
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nut-chinh {
+    display: inline-block;
+    width: fit-content;
+}
+.btn-them,
+.btn-dat {
+    width: 100%;
+}
+
+.nut-chinh:hover,
+.btn-them:hover,
+.btn-dat:hover {
+    background-color: #48240f;
+    color: #ffffff;
+}
+
+.thuc-don {
+    max-width: 1120px;
+    margin: 36px auto;
+    padding: 0 20px;
+}
+
+.thuc-don h2 {
+    text-align: center;
+    color: #48240f;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+.ds-mon {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.mon {
+    background-color: #ffffff;
+    border: 1px solid #e0d6ce;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.mon img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.mon h3 {
+    font-size: 20px;
+    color: #48240f;
+    margin-bottom: 6px;
+}
+
+.mon p {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.gia {
+    margin-top: auto;
+    font-size: 19px;
+    font-weight: bold;
+    color: #97400b !important;
+    margin-bottom: 12px !important;
+}
+.khung-dat-hang {
+    max-width: 1120px;
+    margin: 36px auto;
+    padding: 24px;
+    background-color: #f8f1ea;
+    border-radius: 10px;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+}
+
+.hop-gio,
+.hop-form {
+    background-color: white;
+    border: 1px solid #e0d6ce;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.hop-gio h2,
+.hop-form h2 {
+    font-size: 22px;
+    color: #48240f;
+    margin-bottom: 14px;
+    font-weight: bold;
+}
+
+.chan-gio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+}
+
+#cart-total {
+    color: #97400b;
+}
+
+#clear-cart {
+    background-color: #ffffff;
+    color: #97400b;
+    border: 1px solid #97400b;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#clear-cart:hover {
+    background-color: #97400b;
+    color: #ffffff;
+}
+
+#order-form label {
+    display: block;
+    font-weight: bold;
+    color: #48240f;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+#order-form input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.btn-dat {
+    margin-top: 8px;
+}
+
+.chan-trang {
+    background-color: #48240f;
+    color: #f5ebe0;
+    padding: 28px 24px 16px;
+}
+
+.cot-footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.cot-footer h3 {
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.cot-footer a {
+    display: block;
+    color: #f5ebe0;
+    text-decoration: none;
+    margin-bottom: 4px;
+}
+
+.ban-quyen {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .dau-trang {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .banner {
+        height: 290px;
+    }
+
+    .banner-chu {
+        padding: 0 20px;
+    }
+
+    .banner-chu h1 {
+        font-size: 26px;
+    }
+
+    .ds-mon,
+    .khung-dat-hang,
+    .cot-footer {
+        grid-template-columns: 1fr;
+    }
+}
