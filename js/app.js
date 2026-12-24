@@ -1,101 +1,94 @@
-let gioHang=[];
+let cart = [];
 
-let cacMon = document.querySelectorAll(".mon");
-//cách gần giống c++,e tự tìm hiểu
-cacMon.forEach(function(mon) {
-    mon.querySelector(".btn-them").onclick = function() {
-           let id = mon.dataset.id;
-        let ten = mon.dataset.name;
-        let gia = Number(mon.dataset.price);
-        let co = false;
-         for (let i = 0; i < gioHang.length; i++) {
-            if (gioHang[i].id == id) {
-                gioHang[i].soLuong++;
-                co = true;
-                break;
-            }
-        }
+function formatMoney(number) {
+  return number.toLocaleString("vi-VN") + " đ";
+}
+function addToCart(id, name, price) {
+  const item = cart.find(function (p) { return p.id === id; });
+  if (item) {item.quantity++;
+  } else {
+    cart.push({ id: id, name: name, price: price, quantity: 1 });
+  }
+  renderCart();
+  }
 
-        if (co == false) {
-            gioHang.push({
-                id: id,
-                ten: ten,
-                gia: gia,
-                soLuong: 1
-            });
-        }
-hienThi();
-    };
+function renderCart() {
+  let html = "";let total = 0;
+  let count = 0;
+  for (let i = 0; i < cart.length; i++) {
+    const item = cart[i];
+    const money = item.price * item.quantity;
+    total += money;
+    count += item.quantity;
+    html += `
+      <tr>
+      <td>${item.name}</td>
+        <td>${formatMoney(item.price)}</td>
+        <td>
+          <button type="button" class="btn btn-light btn-sm" onclick="changeQuantity(${i}, -1)">−</button>
+          ${item.quantity}
+          <button type="button" class="btn btn-light btn-sm" onclick="changeQuantity(${i}, 1)">+</button>
+        </td>
+        <td>${formatMoney(money)}</td>
+        <td><button type="button" class="btn btn-sm text-danger" onclick="removeItem(${i})">Xóa</button></td>
+      </tr>`;
+      }
+
+  document.getElementById("cart-items").innerHTML = html;
+  document.getElementById("cart-total").textContent = formatMoney(total);
+  document.getElementById("cart-count").textContent = count;
+}
+document.querySelectorAll(".mon .btn-them").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const mon = button.closest(".mon");
+    addToCart(mon.dataset.id, mon.dataset.name, Number(mon.dataset.price));
+  });
 });
-
-function hienThi() {
-    let html = "";
-    let tongTien = 0;
-    let tongSoLuong = 0;
-
-    for (let i = 0; i < gioHang.length; i++) {
-        let sp = gioHang[i];
-        let thanhTien = sp.gia * sp.soLuong;
-
-        tongTien += thanhTien;
-        tongSoLuong += sp.soLuong;
-
-        html += `
-            <tr>
-                <td>${sp.ten}</td>
-                <td>${sp.gia.toLocaleString("vi-VN")} đ</td>
-                <td>
-                    <button onclick="giam(${i})">-</button>
-                    ${sp.soLuong}
-                    <button onclick="tang(${i})">+</button>
-                </td>
-                <td>${thanhTien.toLocaleString("vi-VN")} đ</td>
-                <td><button onclick="xoa(${i})">Xóa</button></td>
-            </tr>
-        `;
-    }
-
-    document.getElementById("cart-items").innerHTML = html;
-    document.getElementById("cart-count").textContent = tongSoLuong;
-    document.getElementById("cart-total").textContent =
-        tongTien.toLocaleString("vi-VN") + " đ";
+function changeQuantity(i, step) {
+  cart[i].quantity += step;
+  if (cart[i].quantity < 1) {
+    cart[i].quantity = 1;
+  }
+  renderCart();
 }
-
-function tang(i) {
-    gioHang[i].soLuong++;
-    hienThi();
-
+function removeItem(i) {
+  cart.splice(i, 1);
+  renderCart();
 }
-
-function giam(i) {
-    if (gioHang[i].soLuong > 1) {
-        gioHang[i].soLuong--;
-    }
- hienThi();
+document.getElementById("clear-cart").addEventListener("click", function () {
+  cart = [];
+  renderCart();
+});
+function isPhone(phone) {
+  if (phone.length !== 10) return false;
+  for (let i = 0; i < phone.length; i++) {
+    if (phone[i] < "0" || phone[i] > "9") return false;
+  }
+  return true;
 }
+const form = document.getElementById("order-form");
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const name = document.getElementById("fullname").value.trim();
+  const emailInput = document.getElementById("email");
+  const phone = document.getElementById("phone").value.trim();
+  const message = document.getElementById("order-msg");
+  message.className = "mt-3 text-danger";
+  if (cart.length === 0) {
+    message.textContent = "Giỏ hàng đang trống.";
+  } else if (name === "") {message.textContent = "Vui lòng nhập họ và tên.";
+  }
+  else if (emailInput.value.trim() === "" || !emailInput.checkValidity()) {
+    message.textContent = "Email không hợp lệ.";
+  }
+  else if (!isPhone(phone)) {
+    message.textContent = "Số điện thoại phải gồm 10 chữ số.";
+  }
+  else {
+    message.className = "mt-3 text-success";
+    message.textContent = "Đặt hàng thành công!";
+    form.reset();
+  }
+  });
 
-function xoa(i) {
-    gioHang.splice(i, 1);
-    hienThi();
-}
-document.getElementById("clear-cart").onclick = function() {
-    gioHang = [];
-    hienThi();
-};
-
-let ten = document.getElementById("fullname").value;
-let email = document.getElementById("email").value;
-let sdt = document.getElementById("phone").value;
-let msg = document.getElementById("order-msg");
-
-if (ten == "" || email == "" || sdt == "") {
-    msg.textContent = "Vui lòng nhập đầy đủ thông tin!";
-} 
-
-else if (gioHang.length == 0) {
-    msg.textContent = "Giỏ hàng đang trống!";
-} 
-else {
-    msg.textContent = "Đặt hàng thành công! Cảm ơn " + ten;
-}
-//tự học và hiểu rõ cơ chế hd
+renderCart();
